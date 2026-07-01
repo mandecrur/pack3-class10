@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercises Class 10 — Questions 11–15</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap");
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#1a2744;--navy-mid:#243460;--gold:#c8922a;
+    --ink:#1c1c1e;--ink-2:#3a3a3c;--ink-3:#6e6e73;--rule:#d4d4d8;
+    --bg:#f7f6f2;--white:#fff;--green:#1a6640;--green-lt:#e6f4ec;
+    --red:#8b1a1a;--red-lt:#faeaea;
+  }
+  body{font-family:"Inter",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:0 0 4rem}
+  .exam-header{background:var(--navy);color:#fff;padding:1.75rem 2rem 1.5rem;position:relative}
+  .exam-header::after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--gold)}
+  .hinner{max-width:820px;margin:0 auto}
+  .etag{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+  .etitle{font-family:"Crimson Pro",Georgia,serif;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;line-height:1.2;margin-bottom:.3rem}
+  .esub{font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:1rem}
+  .meta-row{display:flex;flex-wrap:wrap;gap:.5rem}
+  .mpill{font-size:.7rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:3px;padding:.2rem .65rem;color:rgba(255,255,255,.65)}
+  .prog-wrap{max-width:820px;margin:1.2rem auto 0;padding:0 2rem}
+  .prog-top{display:flex;justify-content:space-between;font-size:.7rem;color:var(--ink-3);margin-bottom:.3rem}
+  .prog-track{height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+  .prog-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease}
+  .dots{max-width:820px;margin:.9rem auto 0;padding:0 2rem;display:flex;gap:.4rem}
+  .dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--rule);background:var(--white);font-size:.68rem;font-weight:600;color:var(--ink-3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0}
+  .dot.active{border-color:var(--navy);background:var(--navy);color:#fff}
+  .dot.ok{border-color:var(--green);background:var(--green-lt);color:var(--green)}
+  .dot.fail{border-color:var(--red);background:var(--red-lt);color:var(--red)}
+  .main{max-width:820px;margin:1.5rem auto 0;padding:0 2rem}
+  .qcard{background:var(--white);border:1px solid var(--rule);border-radius:8px;overflow:hidden;display:none}
+  .qcard.active{display:block}
+  .situation{background:#f0f3fa;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.1rem;margin:1.2rem 1.5rem 0;font-size:.875rem;line-height:1.72;color:var(--ink-2)}
+  .situation-label{font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:.55rem}
+  .situation p{margin-bottom:.5rem}
+  .situation p:last-child{margin-bottom:0}
+  .situation ul{margin:.35rem 0 .35rem 1.1rem}
+  .situation ul li{margin-bottom:.35rem}
+  .situation em{font-style:italic;color:var(--ink)}
+  .situation strong{font-weight:600;color:var(--ink)}
+  .qhead{padding:1.3rem 1.5rem .85rem}
+  .qnum{font-size:.72rem;font-weight:600;color:var(--ink-3);margin-bottom:.45rem;letter-spacing:.03em}
+  .qstem{font-family:"Crimson Pro",Georgia,serif;font-size:1.07rem;line-height:1.65;color:var(--ink)}
+  .qstem strong{font-weight:600}
+  .qstem em{font-style:italic}
+  .qbody{padding:.85rem 1.5rem 1.3rem}
+  .opt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .85rem;border:1.5px solid var(--rule);border-radius:5px;margin-bottom:.45rem;cursor:pointer;transition:border-color .15s,background .15s;user-select:none;width:100%;text-align:left;background:var(--white);font-family:"Inter",sans-serif}
+  .opt:last-of-type{margin-bottom:0}
+  .opt:hover:not(.locked){border-color:#7b9de8;background:#f0f3fa}
+  .opt.sel{border-color:var(--navy);background:#edf0f9}
+  .opt.cor{border-color:var(--green);background:var(--green-lt)}
+  .opt.wrg{border-color:var(--red);background:var(--red-lt)}
+  .opt.locked{cursor:default}
+  .obadge{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--rule);font-size:.7rem;font-weight:700;color:var(--ink-3);display:flex;align-items:center;justify-content:center;margin-top:.1rem;transition:all .15s}
+  .opt.sel .obadge{border-color:var(--navy);color:var(--navy)}
+  .opt.cor .obadge{border-color:var(--green);color:var(--green)}
+  .opt.wrg .obadge{border-color:var(--red);color:var(--red)}
+  .otext{font-size:.875rem;line-height:1.6;color:var(--ink-2);padding-top:.05rem}
+  .opt.cor .otext{color:var(--green);font-weight:500}
+  .opt.wrg .otext{color:var(--red)}
+  .acts{display:flex;align-items:center;gap:.7rem;margin-top:1rem;flex-wrap:wrap}
+  .bcheck{padding:.55rem 1.35rem;background:var(--navy);color:#fff;font-size:.8rem;font-weight:500;border:none;border-radius:4px;cursor:pointer;transition:background .15s,opacity .15s;font-family:"Inter",sans-serif}
+  .bcheck:disabled{opacity:.3;cursor:not-allowed}
+  .bcheck:hover:not(:disabled){background:var(--navy-mid)}
+  .bnext{padding:.55rem 1.35rem;background:var(--gold);color:#fff;font-size:.8rem;font-weight:500;border:none;border-radius:4px;cursor:pointer;display:none;font-family:"Inter",sans-serif;transition:background .15s}
+  .bnext:hover{background:#b07a20}
+  .rbadge{font-size:.74rem;font-weight:600;padding:.28rem .65rem;border-radius:3px;display:none}
+  .rbadge.ok{display:inline-block;background:var(--green-lt);color:var(--green)}
+  .rbadge.fail{display:inline-block;background:var(--red-lt);color:var(--red)}
+  .exp{display:none;margin-top:1rem;padding:.9rem 1rem .95rem;background:var(--bg);border-left:3px solid var(--gold);border-radius:0 4px 4px 0}
+  .exp.vis{display:block}
+  .explbl{font-size:.67rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:.38rem}
+  .exptext{font-size:.855rem;line-height:1.7;color:var(--ink-2)}
+  .exptext strong{color:var(--ink);font-weight:600}
+  .exptext em{font-style:italic}
+  .final{display:none;background:var(--navy);color:#fff;border-radius:8px;padding:2.25rem 2rem;text-align:center;margin-top:1.5rem}
+  .final.vis{display:block}
+  .fscore{font-family:"Crimson Pro",serif;font-size:3.2rem;font-weight:600;color:var(--gold);line-height:1}
+  .flbl{font-size:.84rem;color:rgba(255,255,255,.5);margin:.3rem 0 1.2rem}
+  .fmsg{font-size:.82rem;color:rgba(255,255,255,.42);margin-bottom:1.5rem;max-width:400px;margin-left:auto;margin-right:auto}
+  .fgrid{display:flex;justify-content:center;gap:2rem;margin-bottom:1.5rem}
+  .fstat-n{font-size:1.8rem;font-weight:600}
+  .fstat-n.g{color:#6ee7a0}
+  .fstat-n.r{color:#f87171}
+  .fstat-l{font-size:.7rem;color:rgba(255,255,255,.35);margin-top:.15rem}
+  .breset{padding:.6rem 1.5rem;background:transparent;color:#fff;font-size:.8rem;font-weight:500;border:1.5px solid rgba(255,255,255,.28);border-radius:4px;cursor:pointer;font-family:"Inter",sans-serif;transition:background .15s}
+  .breset:hover{background:rgba(255,255,255,.08)}
+  @media(max-width:540px){
+    .main,.prog-wrap,.dots{padding:0 1rem}
+    .qhead,.qbody{padding-left:1rem;padding-right:1rem}
+    .situation{margin-left:1rem;margin-right:1rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="exam-header">
+  <div class="hinner">
+    <p class="etag">EBR Secundaria &middot; &Aacute;rea: Ingl&eacute;s como Lengua Extranjera</p>
+    <h1 class="etitle">Exercises Class 10</h1>
+    <p class="esub">TBL &middot; PBL &middot; IBL &mdash; Metodolog&iacute;as activas en ELT &middot; Nombramiento y Ascenso Docente</p>
+    <div class="meta-row">
+      <span class="mpill">Questions 11–15</span>
+      <span class="mpill">Read carefully before answering</span>
+      <span class="mpill">Willis &middot; Ellis &middot; MINEDU 2025</span>
+    </div>
+  </div>
+</header>
+
+<div class="prog-wrap">
+  <div class="prog-top">
+    <span id="plbl">Question 11 of 15</span>
+    <span id="ppct">20%</span>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="pfill" style="width:20%"></div></div>
+</div>
+
+<div class="dots">
+  <div class="dot active" id="d1">11</div>
+  <div class="dot" id="d2">12</div>
+  <div class="dot" id="d3">13</div>
+  <div class="dot" id="d4">14</div>
+  <div class="dot" id="d5">15</div>
+</div>
+
+<main class="main">
+
+<!-- ══ Q11 — correct: C (original B shuffled → a=science, b=colleague wrong, c=lacks features✓) ══ -->
+<div class="qcard active" id="q1">
+  <div class="qhead">
+    <p class="qnum">Question 11</p>
+    <p class="qstem">A teacher wants to use PBL in her English class. She decides to ask students to individually make a drawing about their favourite animal and label it in English. She does this in one 45-minute session. A colleague tells her this is <strong>NOT</strong> really PBL. The colleague is right because:</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q1','A')"><span class="obadge">a</span><span class="otext">PBL cannot be used in English classes; it is only for science subjects.</span></button>
+    <button class="opt" onclick="sel(this,'q1','B')"><span class="obadge">b</span><span class="otext">The colleague is wrong &mdash; any creative activity that produces a visible result qualifies as Project-Based Learning.</span></button>
+    <button class="opt" onclick="sel(this,'q1','C')"><span class="obadge">c</span><span class="otext">A drawing done individually in one session lacks the extended duration, collaborative process, and real-audience product that define PBL.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q1-btn" disabled onclick="chk('q1','C',1)">Check answer</button>
+      <span class="rbadge" id="q1-rb"></span>
+      <button class="bnext" id="q1-nx" onclick="goTo(2)">Next &rarr;</button>
+    </div>
+    <div class="exp" id="q1-exp">
+      <p class="explbl">Respuesta correcta: c &mdash; Explicación</p>
+      <p class="exptext">El <strong>PBL auténtico</strong> exige cuatro condiciones que la actividad descrita no cumple: (1) <strong>duración extendida</strong> de 3 a 6 sesiones, no una sola clase; (2) <strong>trabajo colaborativo</strong>, no individual; (3) <strong>proceso investigativo real</strong>; y (4) <strong>producto público</strong> para audiencia real fuera del aula. Un dibujo individual hecho en 45 minutos es una tarea de producción puntual, no un proyecto. La (a) es falsa: el PBL sí se aplica en inglés. La (b) es el distractor trampa más frecuente en el examen. <strong>(Thomas, 2000; Beckett &amp; Miller, 2006)</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Q12 — correct: A (original B shuffled → a=TBL correcto✓, b=PPP, c=reading comp.) ══ -->
+<div class="qcard" id="q2">
+  <div class="qhead">
+    <p class="qnum">Question 12</p>
+    <p class="qstem">In which of the following sequences does the teacher <strong>correctly</strong> apply the TBL framework?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q2','A')"><span class="obadge">a</span><span class="otext">The teacher shows a video about travel destinations, students discuss in groups which destination they would recommend and why, produce a group recommendation card, share it with the class, and finally the teacher uses observed errors to reflect on language use.</span></button>
+    <button class="opt" onclick="sel(this,'q2','B')"><span class="obadge">b</span><span class="otext">The teacher explains the present perfect, students do 15 gap-fill exercises, then write a paragraph about their experiences.</span></button>
+    <button class="opt" onclick="sel(this,'q2','C')"><span class="obadge">c</span><span class="otext">The teacher gives students a reading text about environmental problems, asks comprehension questions, and then asks them to write a summary.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q2-btn" disabled onclick="chk('q2','A',2)">Check answer</button>
+      <span class="rbadge" id="q2-rb"></span>
+      <button class="bnext" id="q2-nx" onclick="goTo(3)">Next &rarr;</button>
+    </div>
+    <div class="exp" id="q2-exp">
+      <p class="explbl">Respuesta correcta: a &mdash; Explicación</p>
+      <p class="exptext">La opción (a) sigue fielmente el ciclo TBL: <strong>pre-task</strong> (el video activa el tema y vocabulario), <strong>task cycle</strong> (discusión grupal con propósito comunicativo real, producto concreto: la tarjeta de recomendación, y reporte a la clase) y <strong>language focus</strong> (el docente usa los errores observados para reflexionar sobre la forma al final). La (b) es PPP clásico: gramática al inicio → práctica controlada → producción. La (c) es comprensión lectora sin tarea comunicativa ni <em>outcome</em> concreto. <strong>(Willis, 1996; Ellis, 2003)</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Q13 — correct: B (original B, kept same letter, shuffled distractors around it) ══ -->
+<div class="qcard" id="q3">
+  <div class="situation">
+    <div class="situation-label">Read the following situation and answer question 13</div>
+    <p>A teacher wants her students to practice telling the time and negotiating plans. She designs the following activity: Student A receives a train schedule showing <strong>departures from Lima</strong>; Student B receives a different schedule showing <strong>arrivals in Cusco</strong>. Neither student can see the other&rsquo;s card. Together they must decide on a departure time that allows Student B to arrive before 3 p.m. Their written outcome is: <em>&ldquo;We will take the train at ___ and arrive at ___.&rdquo;</em> A colleague argues this is just a speaking exercise.</p>
+  </div>
+  <div class="qhead">
+    <p class="qnum">Question 13</p>
+    <p class="qstem">Which argument <strong>best</strong> defends the teacher&rsquo;s design as a genuine TBL task?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q3','A')"><span class="obadge">a</span><span class="otext">The activity is valid because it uses authentic materials &mdash; real train schedules &mdash; which expose students to genuine English input.</span></button>
+    <button class="opt" onclick="sel(this,'q3','B')"><span class="obadge">b</span><span class="otext">The activity meets all three TBL task criteria: a non-linguistic purpose (agree on a travel plan), a real information gap (each student holds different data the other needs), and a concrete written outcome.</span></button>
+    <button class="opt" onclick="sel(this,'q3','C')"><span class="obadge">c</span><span class="otext">The activity is communicative because students speak English throughout and practice useful vocabulary related to transport.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q3-btn" disabled onclick="chk('q3','B',3)">Check answer</button>
+      <span class="rbadge" id="q3-rb"></span>
+      <button class="bnext" id="q3-nx" onclick="goTo(4)">Next &rarr;</button>
+    </div>
+    <div class="exp" id="q3-exp">
+      <p class="explbl">Respuesta correcta: b &mdash; Explicación</p>
+      <p class="exptext">Una tarea TBL genuina requiere los tres criterios de Ellis (2003): <strong>propósito no lingüístico</strong> (acordar el viaje, no practicar una estructura), <strong>information gap real</strong> — cada alumno posee datos distintos que el otro necesita —, y <strong>resultado concreto</strong> (<em>outcome</em>) — el acuerdo escrito. La (a) valora los materiales auténticos, pero eso solo no convierte una actividad en tarea TBL si no hay <em>information gap</em> ni <em>outcome</em>. La (c) describe comunicación general sin los criterios diagnósticos específicos del TBL. <strong>(Ellis, 2003)</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Q14 — correct: A (original C shuffled → a=IBL✓, b=PPP, c=TBL) ══ -->
+<div class="qcard" id="q4">
+  <div class="situation">
+    <div class="situation-label">Read the following situation and answer question 14</div>
+    <p>Before teaching the present continuous, a teacher projects six images on the board, each showing a person in action paired with a sentence: <em>&ldquo;She is running. They are eating. He is sleeping. I am reading. We are dancing. You are cooking.&rdquo;</em> Without explaining anything, she asks: <em>&ldquo;What do all these sentences have in common? What appears before every main verb?&rdquo;</em> Students work in pairs, then share their observations. Only after they have formulated a rule does the teacher confirm it.</p>
+  </div>
+  <div class="qhead">
+    <p class="qnum">Question 14</p>
+    <p class="qstem">Which pedagogical principle <strong>most accurately</strong> describes this approach?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q4','A')"><span class="obadge">a</span><span class="otext">The teacher is applying Inquiry-Based Learning: students observe authentic language samples, formulate a hypothesis, and discover the grammatical pattern inductively before receiving confirmation.</span></button>
+    <button class="opt" onclick="sel(this,'q4','B')"><span class="obadge">b</span><span class="otext">The teacher is applying the PPP model &mdash; she presents the structure visually before moving to practice and production.</span></button>
+    <button class="opt" onclick="sel(this,'q4','C')"><span class="obadge">c</span><span class="otext">The teacher is using Task-Based Learning because students interact with a communicative purpose while analysing the sentences.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q4-btn" disabled onclick="chk('q4','A',4)">Check answer</button>
+      <span class="rbadge" id="q4-rb"></span>
+      <button class="bnext" id="q4-nx" onclick="goTo(5)">Next &rarr;</button>
+    </div>
+    <div class="exp" id="q4-exp">
+      <p class="explbl">Respuesta correcta: a &mdash; Explicación</p>
+      <p class="exptext">El ciclo <strong>IBL</strong> (Dewey, 1933) sigue un proceso inductivo: observación de ejemplos auténticos sin explicación previa → formulación de hipótesis → análisis → descubrimiento de la regla. La docente sigue exactamente este ciclo con el <em>present continuous</em>. No es PPP (b) porque en el PPP la maestra presenta la regla explícitamente antes de que los alumnos la practiquen. No es TBL (c) porque no hay <em>information gap</em> ni <em>outcome</em> comunicativo: el objetivo es lingüístico — descubrir el patrón <em>to be + verb‑ing</em>. <strong>(Richards &amp; Rodgers, 2014)</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Q15 — correct: C (original A shuffled → a=TBL, b=IBL, c=PBL✓) ══ -->
+<div class="qcard" id="q5">
+  <div class="situation">
+    <div class="situation-label">Read the following situation and answer question 15</div>
+    <p>An English teacher at a secondary school in a tourist city designs a <strong>four-session unit</strong>. In session 1, students research famous landmarks in their district using English sources. In session 2, they draft descriptions and record short audio clips. In session 3, they design a bilingual digital brochure. In session 4, they present their brochure at a <strong>school open day attended by parents and local business owners</strong>. A supervisor observes the unit and says: <em>&ldquo;This is a textbook example of one specific methodology.&rdquo;</em></p>
+  </div>
+  <div class="qhead">
+    <p class="qnum">Question 15</p>
+    <p class="qstem">Which methodology is the supervisor referring to?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q5','A')"><span class="obadge">a</span><span class="otext">Task-Based Learning, because each session contains a distinct communicative task with a concrete outcome.</span></button>
+    <button class="opt" onclick="sel(this,'q5','B')"><span class="obadge">b</span><span class="otext">Inquiry-Based Learning, because students research information and discover new content inductively through their investigation.</span></button>
+    <button class="opt" onclick="sel(this,'q5','C')"><span class="obadge">c</span><span class="otext">Project-Based Learning, because the unit spans multiple sessions, integrates all four language skills, and culminates in a public product presented to a real audience beyond the classroom.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q5-btn" disabled onclick="chk('q5','C',5)">Check answer</button>
+      <span class="rbadge" id="q5-rb"></span>
+      <button class="bnext" id="q5-nx" onclick="showFinal()">See results &rarr;</button>
+    </div>
+    <div class="exp" id="q5-exp">
+      <p class="explbl">Respuesta correcta: c &mdash; Explicación</p>
+      <p class="exptext">Los cuatro indicadores diagnósticos del <strong>PBL</strong> están presentes: (1) problema desafiante del contexto real; (2) <strong>larga duración</strong> (4 sesiones); (3) integración de las cuatro habilidades — <em>reading</em> (investigar fuentes), <em>writing</em> (redactar), <em>speaking</em> (presentar) y <em>listening</em> (audio clips); y (4) <strong><em>public product</em></strong> para audiencia real (padres y empresarios en el open day). El TBL (a) se completa en una sola sesión con un <em>outcome</em> inmediato. El IBL (b) se centra en el descubrimiento inductivo de patrones lingüísticos, no en crear un producto de esta magnitud. <strong>(Thomas, 2000; Beckett &amp; Miller, 2006)</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="final" id="final">
+  <div class="fscore" id="fscore">— / 5</div>
+  <div class="flbl">Final result &middot; Exercises Class 10 &middot; Questions 11&ndash;15</div>
+  <div class="fmsg" id="fmsg"></div>
+  <div class="fgrid">
+    <div><div class="fstat-n g" id="fok">0</div><div class="fstat-l">Correct</div></div>
+    <div><div class="fstat-n r" id="ferr">0</div><div class="fstat-l">Incorrect</div></div>
+  </div>
+  <button class="breset" onclick="resetAll()">Try again</button>
+</div>
+
+</main>
+
+<script>
+const ans={};
+const cor={q1:"C",q2:"A",q3:"B",q4:"A",q5:"C"};
+
+function sel(el,qid,letter){
+  const c=document.getElementById(qid);
+  if(c.classList.contains("locked"))return;
+  c.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));
+  el.classList.add("sel");
+  ans[qid]=letter;
+  document.getElementById(qid+"-btn").disabled=false;
+}
+
+function chk(qid,correct,n){
+  const c=document.getElementById(qid);
+  if(c.classList.contains("locked"))return;
+  c.classList.add("locked");
+  const ch=ans[qid];
+  const isOk=ch===correct;
+  c.querySelectorAll(".opt").forEach(o=>{
+    o.classList.add("locked");
+    const l=o.querySelector(".obadge").textContent.trim().toUpperCase();
+    if(l===correct) o.classList.add("cor");
+    else if(l===ch&&!isOk) o.classList.add("wrg");
+  });
+  const rb=document.getElementById(qid+"-rb");
+  document.getElementById(qid+"-btn").style.display="none";
+  rb.textContent=isOk?"✓ Correct":"✗ Incorrect";
+  rb.className="rbadge "+(isOk?"ok":"fail");
+  document.getElementById(qid+"-exp").classList.add("vis");
+  document.getElementById(qid+"-nx").style.display="inline-block";
+  document.getElementById("d"+n).className="dot "+(isOk?"ok":"fail");
+}
+
+function goTo(n){
+  document.querySelectorAll(".qcard").forEach(c=>c.classList.remove("active"));
+  document.getElementById("q"+n).classList.add("active");
+  document.querySelectorAll(".dot").forEach((d,i)=>{
+    if(!d.classList.contains("ok")&&!d.classList.contains("fail"))
+      d.className="dot"+(i===n-1?" active":"");
+  });
+  const pct=Math.round(n/5*100);
+  document.getElementById("pfill").style.width=pct+"%";
+  document.getElementById("plbl").textContent="Question "+(n+10)+" of 15";
+  document.getElementById("ppct").textContent=pct+"%";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showFinal(){
+  document.querySelectorAll(".qcard").forEach(c=>c.classList.remove("active"));
+  document.getElementById("pfill").style.width="100%";
+  document.getElementById("plbl").textContent="Completed";
+  document.getElementById("ppct").textContent="100%";
+  let s=0;
+  Object.keys(cor).forEach(k=>{if(ans[k]===cor[k])s++;});
+  const e=5-s,pct=Math.round(s/5*100);
+  document.getElementById("fscore").textContent=s+" / 5";
+  document.getElementById("fok").textContent=s;
+  document.getElementById("ferr").textContent=e;
+  const msgs=["Necesitas repasar TBL, PBL e IBL antes del examen.","Buen intento. Refuerza los conceptos donde fallaste.","Muy buen resultado. Repasa las preguntas incorrectas.","¡Perfecto! Dominas estas preguntas."];
+  document.getElementById("fmsg").textContent=msgs[pct===100?3:pct>=80?2:pct>=60?1:0];
+  document.getElementById("final").classList.add("vis");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetAll(){
+  Object.keys(ans).forEach(k=>delete ans[k]);
+  for(let i=1;i<=5;i++){
+    const c=document.getElementById("q"+i);
+    c.classList.remove("locked","active");
+    c.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel","cor","wrg","locked"));
+    const btn=c.querySelector(".bcheck");btn.disabled=true;btn.style.display="";
+    const rb=c.querySelector(".rbadge");rb.className="rbadge";rb.textContent="";
+    c.querySelector(".exp").classList.remove("vis");
+    c.querySelector(".bnext").style.display="none";
+  }
+  document.getElementById("q1").classList.add("active");
+  document.querySelectorAll(".dot").forEach((d,i)=>{d.className="dot"+(i===0?" active":"");});
+  document.getElementById("final").classList.remove("vis");
+  document.getElementById("pfill").style.width="20%";
+  document.getElementById("plbl").textContent="Question 11 of 15";
+  document.getElementById("ppct").textContent="20%";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
